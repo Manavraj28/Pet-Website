@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawsome Co. — Premium Pet Care, Grooming &amp; Supplies</title>
+<meta name="description" content="Trusted pet grooming, walking &amp; wellness services for dogs and cats. Vet-approved, tail-waggingly good. Book a session or shop premium pet supplies today.">
+<link rel="canonical" href="https://pawsomeco.com/">
+<meta property="og:title" content="Pawsome Co. — Premium Pet Care, Grooming &amp; Supplies">
+<meta property="og:description" content="Trusted pet grooming, walking &amp; wellness services for dogs and cats. Vet-approved.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":["PetStore","LocalBusiness"],
+  "name":"Pawsome Co.",
+  "url":"https://pawsomeco.com",
+  "telephone":"+91-98765-43210",
+  "description":"Premium pet grooming, walking, sitting & food delivery across India. Vet-approved, 5-star rated.",
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"2000"},
+  "sameAs":["https://instagram.com/pawsomeco","https://facebook.com/pawsomeco"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Are your pet care professionals certified and insured?","acceptedAnswer":{"@type":"Answer","text":"Yes. All Pawsome Co. professionals hold pet first aid certifications, undergo background checks, and are covered by full liability insurance."}},
+    {"@type":"Question","name":"How does the GPS tracking work during dog walks?","acceptedAnswer":{"@type":"Answer","text":"Our walkers use the Pawsome app which shares a live GPS link with you. You can track your pet's walk in real-time and receive a route summary after each session."}},
+    {"@type":"Question","name":"Can I request the same carer every time?","acceptedAnswer":{"@type":"Answer","text":"Absolutely! Once you find a carer you love, you can mark them as your favourite and they'll be prioritised for all future bookings."}},
+    {"@type":"Question","name":"What if my pet has special medical or dietary needs?","acceptedAnswer":{"@type":"Answer","text":"During onboarding you can flag any medical conditions, allergies, or dietary requirements. Your carer will be briefed before every session."}},
+    {"@type":"Question","name":"Is your pet food suitable for puppies and senior dogs?","acceptedAnswer":{"@type":"Answer","text":"Yes. We offer age-specific formulas — puppy, adult, and senior — all vet-approved with zero artificial fillers."}},
+    {"@type":"Question","name":"How do I cancel or change my subscription plan?","acceptedAnswer":{"@type":"Answer","text":"You can cancel or switch plans anytime from your dashboard. No cancellation fees, no lock-in contracts."}}
+  ]
+}
+</script>
+<style>
+/* ═══ CSS VARIABLES ═══ */
+:root {
+  --orange: #E8650A;
+  --red: #D92B1B;
+  --cream: #F7F2E4;
+  --brown: #2B1D0F;
+  --sky: #B4D9F2;
+  --pink: #F5D0DC;
+  --ink: #1A1208;
+  --muted: #7A6A55;
+  --white: #FDFAF4;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+/* ═══ RESET & BASE ═══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 16px;
+  background: var(--cream);
+  overflow-x: hidden;
+  cursor: none;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ═══ CUSTOM CURSOR ═══ */
+.cursor-dot {
+  width: 12px; height: 12px; background: var(--orange);
+  border-radius: 50%; position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 99999; transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+.cursor-ring {
+  width: 36px; height: 36px; border: 2px solid var(--orange);
+  border-radius: 50%; position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 99998; transform: translate(-50%, -50%);
+  opacity: 0.5; transition: width 0.2s, height 0.2s;
+}
+
+/* ═══ NAV ═══ */
+.navbar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  padding: 18px 48px; display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.3s, transform 0.4s;
+}
+.navbar.scrolled { background: rgba(247,242,228,0.97); backdrop-filter: blur(8px); box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+.navbar.hidden { transform: translateY(-100%); }
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 24px; color: var(--brown);
+  letter-spacing: 0.04em;
+}
+.nav-logo svg { width: 32px; height: 32px; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--brown); position: relative; font-weight: 500;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--orange); transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--orange); color: #fff; padding: 10px 24px;
+  border-radius: 50px; font-size: 12px; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 500; border: none; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: var(--font-body);
+}
+.nav-cta:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(232,101,10,0.3); }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
+.hamburger span { width: 28px; height: 2px; background: var(--brown); transition: 0.3s; }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+.mobile-menu {
+  display: none; position: fixed; inset: 0; background: var(--brown);
+  z-index: 999; flex-direction: column; align-items: center;
+  justify-content: center; gap: 24px;
+}
+.mobile-menu.active { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-display); font-size: 56px; color: var(--cream);
+  letter-spacing: 0.04em; opacity: 0; transform: translateY(30px);
+  animation: mobileLink 0.5s forwards;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height: 100vh; background: var(--cream); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 120px 24px 0; position: relative; overflow: visible;
+}
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(80px, 12vw, 160px);
+  color: var(--orange); line-height: 0.9; letter-spacing: 0.02em;
+  overflow: visible; white-space: nowrap;
+}
+.hero h1 .word { display: inline-block; opacity: 0; transform: translateX(-60px); }
+.hero-sub {
+  font-size: 18px; color: var(--brown); max-width: 520px; margin: 20px auto 0;
+  opacity: 0; transform: translateY(20px);
+}
+.hero-trust {
+  font-size: 14px; color: var(--muted); margin-top: 16px;
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+}
+.hero-trust span { display: flex; align-items: center; gap: 6px; }
+.hero-cta-wrap { margin-top: 32px; opacity: 0; transform: scale(0); }
+.hero-cta {
+  display: inline-flex; align-items: center; position: relative; cursor: pointer;
+}
+.hero-cta svg { width: 280px; height: 64px; }
+.hero-cta-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff; font-family: var(--font-body); font-size: 14px;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.hero-cta:hover { transform: rotate(-2deg); }
+.hero-photo {
+  width: 420px; max-width: 90vw; height: 400px; margin-top: 40px;
+  background: linear-gradient(135deg, #e8a87c, #d4956b);
+  border-radius: 24px 24px 0 0; display: flex; align-items: center;
+  justify-content: center; color: #fff; font-size: 18px; font-weight: 500;
+  position: relative; z-index: 2; clip-path: inset(100% 0 0 0);
+}
+.paw-deco {
+  position: absolute; opacity: 0.1;
+}
+
+/* ═══ MARQUEE ═══ */
+.marquee-section {
+  background: var(--brown); padding: 16px 0; overflow: hidden;
+  position: relative; z-index: 3;
+}
+.marquee-row {
+  display: flex; white-space: nowrap;
+}
+.marquee-row:hover .marquee-track { animation-play-state: paused; }
+.marquee-track {
+  display: flex; align-items: center; gap: 24px;
+  animation: marqueeLeft 28s linear infinite;
+  flex-shrink: 0;
+}
+.marquee-row.reverse .marquee-track {
+  animation: marqueeRight 36s linear infinite;
+}
+.marquee-item {
+  color: var(--cream); font-size: 14px; letter-spacing: 0.04em;
+  white-space: nowrap; flex-shrink: 0; padding: 0 12px;
+}
+.marquee-paw { flex-shrink: 0; }
+.marquee-paw svg { width: 18px; height: 18px; }
+.marquee-row + .marquee-row { margin-top: 8px; }
+@keyframes marqueeLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes marqueeRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+/* ═══ SERVICES ═══ */
+.services { background: var(--pink); padding: 100px 48px; position: relative; overflow: hidden; }
+.section-label {
+  font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--orange); font-weight: 500; text-align: center; margin-bottom: 12px;
+}
+.services-title {
+  font-family: var(--font-display); font-size: clamp(48px, 8vw, 80px);
+  text-align: center; color: var(--brown); letter-spacing: 0.04em;
+  transform: scale(0.2); transform-origin: center;
+}
+.services-sub {
+  text-align: center; font-style: italic; color: var(--muted);
+  font-size: 16px; margin: 12px auto 48px; max-width: 500px;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; max-width: 1100px; margin: 0 auto;
+}
+.svc-card {
+  background: #fff; border-radius: 20px; padding: 32px 24px;
+  border-top: 4px solid var(--orange); cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  opacity: 0; transform: translateY(40px);
+}
+.svc-card:nth-child(2) { border-top-color: var(--red); }
+.svc-card:nth-child(3) { border-top-color: #3a6b10; }
+.svc-card:nth-child(4) { border-top-color: #185BA0; }
+.svc-card:nth-child(5) { border-top-color: #9a6200; }
+.svc-card:nth-child(6) { border-top-color: #5a3aba; }
+.svc-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+.svc-icon { font-size: 36px; margin-bottom: 12px; }
+.svc-card h3 { font-family: var(--font-display); font-size: 24px; letter-spacing: 0.04em; margin-bottom: 8px; }
+.svc-card p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+.svc-price { font-size: 13px; font-weight: 600; color: var(--orange); letter-spacing: 0.04em; }
+
+/* ═══ ABOUT ═══ */
+.about {
+  background: linear-gradient(to bottom, var(--pink), var(--cream));
+  padding: 100px 48px; position: relative; overflow: hidden;
+}
+.about-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center;
+}
+.about-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); font-weight: 500; margin-bottom: 16px; }
+.about-statement {
+  font-family: var(--font-display); font-size: clamp(36px, 4vw, 56px);
+  color: var(--red); line-height: 1; letter-spacing: 0.02em; margin-bottom: 24px;
+}
+.about-body { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+.about-body + .about-body { margin-top: -16px; }
+.stats-row { display: flex; gap: 32px; flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-num { font-family: var(--font-display); font-size: 48px; color: var(--brown); letter-spacing: 0.02em; line-height: 1; }
+.stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+.about-mascot { position: relative; display: flex; justify-content: center; }
+.about-mascot svg { width: 300px; height: auto; }
+
+/* ═══ HOW IT WORKS ═══ */
+.how-it-works { background: var(--cream); padding: 80px 48px 0; }
+.hiw-title {
+  font-family: var(--font-display); font-size: clamp(48px, 7vw, 80px);
+  text-align: center; color: var(--brown); letter-spacing: 0.04em; margin-bottom: 40px;
+}
+.hiw-cards { height: 300vh; position: relative; max-width: 800px; margin: 0 auto; }
+.hiw-card {
+  position: sticky; top: 90px; background: #fff; border-radius: 28px;
+  padding: 48px; box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+  transition: transform 0.4s, opacity 0.4s; margin-bottom: 40px;
+}
+.hiw-card-num {
+  font-family: var(--font-display); font-size: 96px; color: var(--orange);
+  opacity: 0.2; position: absolute; top: 20px; right: 32px; line-height: 1;
+}
+.hiw-card h3 { font-family: var(--font-display); font-size: 32px; letter-spacing: 0.04em; color: var(--brown); margin-bottom: 12px; }
+.hiw-card p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 500px; }
+.hiw-card .hiw-illus {
+  width: 100%; height: 120px; margin-top: 20px;
+  background: var(--cream); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 14px;
+}
+
+/* ═══ PRICING ═══ */
+.pricing { background: var(--sky); padding: 100px 48px; position: relative; }
+.pricing-icon { text-align: center; margin-bottom: 16px; }
+.pricing-icon svg { width: 40px; height: 40px; }
+.pricing-title {
+  font-family: var(--font-display); font-size: clamp(48px, 7vw, 80px);
+  text-align: center; color: var(--brown); letter-spacing: 0.04em;
+}
+.pricing-sub { text-align: center; color: var(--muted); font-size: 15px; margin: 8px 0 48px; }
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px; max-width: 900px; margin: 0 auto;
+}
+.price-card {
+  background: #fff; border-radius: 20px; padding: 36px 28px;
+  text-align: center; transition: transform 0.2s; position: relative;
+}
+.price-card:hover { transform: translateY(-6px); }
+.price-card.featured { border: 2px solid var(--orange); }
+.price-card.featured:hover { animation: pricePulse 1.5s ease infinite; }
+@keyframes pricePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+.popular-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--orange); color: #fff; font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 5px 16px; border-radius: 20px; font-weight: 500;
+}
+.price-plan-name { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.price-amount { font-family: var(--font-display); font-size: 64px; color: var(--brown); line-height: 1; }
+.price-period { font-size: 13px; color: var(--muted); margin: 4px 0 20px; }
+.price-features { text-align: left; margin-bottom: 24px; }
+.price-features li { font-size: 13px; color: var(--muted); padding: 4px 0; padding-left: 20px; position: relative; }
+.price-features li::before { content: '✓'; position: absolute; left: 0; color: var(--orange); font-size: 12px; }
+.price-btn {
+  width: 100%; padding: 12px; border-radius: 10px; border: none;
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; font-family: var(--font-body); font-weight: 600;
+  transition: transform 0.2s;
+}
+.price-btn:hover { transform: scale(1.04); }
+.price-btn.primary { background: var(--brown); color: var(--cream); }
+.price-btn.outline { background: transparent; border: 1.5px solid var(--brown); color: var(--brown); }
+
+/* ═══ TESTIMONIALS ═══ */
+.testimonials { background: var(--cream); padding: 100px 48px; text-align: center; }
+.test-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; }
+.test-timeline { display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; }
+.test-dot {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer;
+  opacity: 0.4; transition: opacity 0.3s;
+}
+.test-dot.active { opacity: 1; }
+.test-dot-circle {
+  width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--red);
+  transition: background 0.3s;
+}
+.test-dot.active .test-dot-circle { background: var(--red); }
+.test-dot-name { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.test-quote {
+  font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px);
+  color: var(--red); line-height: 1.1; letter-spacing: 0.02em;
+  max-width: 900px; margin: 0 auto 20px;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.test-meta { font-size: 13px; color: var(--muted); letter-spacing: 0.06em; }
+.test-arrows { display: flex; justify-content: center; gap: 16px; margin-top: 28px; }
+.test-arrow {
+  width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--brown);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background 0.2s, color 0.2s; background: transparent; color: var(--brown);
+  font-size: 18px;
+}
+.test-arrow:hover { background: var(--brown); color: var(--cream); }
+
+/* ═══ INSTAGRAM ═══ */
+.instagram {
+  background: linear-gradient(to bottom, var(--sky), var(--cream));
+  padding: 100px 48px; position: relative; overflow: hidden; min-height: 80vh;
+}
+.ig-labels { position: relative; max-width: 1100px; margin: 0 auto; }
+.ig-label-left, .ig-label-right {
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  position: absolute; top: 0;
+}
+.ig-label-left { left: 0; }
+.ig-label-right { right: 0; }
+.ig-found {
+  text-align: center; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-bottom: 60px; padding-top: 30px;
+}
+.ig-gallery {
+  position: relative; max-width: 1000px; margin: 0 auto; min-height: 500px;
+}
+.ig-photo {
+  position: absolute; border-radius: 16px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: #fff; font-weight: 500;
+  opacity: 0; transition: transform 0.3s;
+}
+.ig-photo:hover { transform: scale(1.05) !important; z-index: 10; }
+.ig-silhouette {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  opacity: 0.08; z-index: 0; pointer-events: none;
+}
+.ig-handle {
+  font-family: var(--font-display); font-size: clamp(48px, 8vw, 96px);
+  color: var(--red); text-align: center; margin-top: 60px; letter-spacing: 0.04em;
+}
+.ig-ugc { text-align: center; font-style: italic; color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+/* ═══ CONTACT / FAQ ═══ */
+.contact-faq {
+  background: var(--sky); padding: 100px 48px; position: relative; overflow: hidden;
+}
+.tennis-ball {
+  position: absolute; opacity: 0.15;
+  animation: drift 10s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(30px, -40px) rotate(360deg); }
+}
+.contact-title {
+  font-family: var(--font-display); font-size: clamp(60px, 10vw, 120px);
+  text-align: center; color: var(--brown); letter-spacing: 0.04em;
+  line-height: 0.95;
+}
+.contact-info { text-align: center; font-size: 14px; color: var(--ink); margin: 16px 0 48px; font-weight: 500; }
+.faq-container { max-width: 700px; margin: 0 auto; }
+.faq-item {
+  background: #fff; border-radius: 12px; margin-bottom: 8px; overflow: hidden;
+}
+.faq-q {
+  padding: 18px 24px; display: flex; justify-content: space-between;
+  align-items: center; cursor: pointer; font-size: 15px; font-weight: 500;
+}
+.faq-icon {
+  font-size: 22px; color: var(--orange); transition: transform 0.3s; flex-shrink: 0;
+  width: 24px; text-align: center;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+  padding: 0 24px;
+}
+.faq-item.open .faq-a { max-height: 200px; }
+.faq-a p { padding: 0 0 18px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+.book-now-wrap { text-align: center; margin-top: 40px; }
+.book-now {
+  display: inline-block; background: var(--red); color: #fff;
+  font-family: var(--font-display); font-size: 22px; padding: 16px 56px;
+  border-radius: 50px; letter-spacing: 0.06em; cursor: pointer;
+  animation: bookPulse 2s ease infinite; border: none;
+  transition: transform 0.2s;
+}
+.book-now:hover { transform: scale(1.04); }
+@keyframes bookPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+/* ═══ FOOTER ═══ */
+.footer { background: var(--brown); padding: 64px 48px 32px; }
+.footer-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+}
+.footer-brand-name { font-family: var(--font-display); font-size: 28px; color: var(--orange); letter-spacing: 0.04em; }
+.footer-tagline { font-size: 13px; color: rgba(247,242,228,0.5); line-height: 1.6; margin-top: 10px; }
+.footer-social { display: flex; gap: 12px; margin-top: 20px; }
+.footer-social a {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); display: flex;
+  align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.footer-social a:hover { background: rgba(255,255,255,0.2); }
+.footer-social svg { width: 18px; height: 18px; fill: var(--cream); }
+.footer-col-title {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(247,242,228,0.35); margin-bottom: 16px;
+}
+.footer-link {
+  display: block; font-size: 13px; color: rgba(247,242,228,0.6);
+  margin-bottom: 8px; transition: color 0.2s;
+}
+.footer-link:hover { color: var(--cream); }
+.footer-bottom {
+  max-width: 1100px; margin: 40px auto 0; padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08); text-align: center;
+  font-size: 13px; color: rgba(247,242,228,0.4);
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 1024px) {
+  .services-grid, .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-inner { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .navbar { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero h1 { font-size: clamp(60px, 10vw, 120px); }
+}
+@media (max-width: 640px) {
+  .services-grid, .pricing-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .services, .about, .pricing, .testimonials, .instagram, .contact-faq { padding: 60px 20px; }
+  .hero { padding: 100px 16px 0; }
+  .hero h1 { font-size: clamp(48px, 14vw, 80px); white-space: normal; }
+  .stats-row { gap: 20px; }
+  .hiw-card { padding: 32px 24px; }
+  .test-timeline { gap: 12px; }
+  .ig-gallery { min-height: 400px; }
+  .cursor-dot, .cursor-ring { display: none !important; }
+  body { cursor: auto; }
+}
+
+@keyframes mobileLink {
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<!-- Custom Cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg>
+    PAWSOME CO.
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Session →</button>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMobile()">Services</a>
+  <a href="#about" onclick="toggleMobile()">About</a>
+  <a href="#pricing" onclick="toggleMobile()">Pricing</a>
+  <a href="#reviews" onclick="toggleMobile()">Reviews</a>
+  <a href="#contact" onclick="toggleMobile()">Contact</a>
+</div>
+
+<!-- ═══ 01 HERO ═══ -->
+<section class="hero" id="hero">
+  <svg class="paw-deco" style="top:15%;left:5%;width:60px;transform:rotate(-20deg)" viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg>
+  <svg class="paw-deco" style="top:25%;right:8%;width:45px;transform:rotate(15deg)" viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg>
+  <svg class="paw-deco" style="bottom:30%;left:12%;width:50px;transform:rotate(35deg)" viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg>
+  <svg class="paw-deco" style="bottom:20%;right:15%;width:40px;transform:rotate(-30deg)" viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg>
+
+  <h1><span class="word">PAW-SOME</span> <span class="word">PET</span> <span class="word">CARE</span></h1>
+  <p class="hero-sub">Premium grooming, walking &amp; wellness for dogs and cats you love.</p>
+  <div class="hero-trust">
+    <span>🐾 2,000+ Pets</span>
+    <span>⭐ 5★ Rated</span>
+    <span>✓ Vet-Approved</span>
+  </div>
+  <div class="hero-cta-wrap">
+    <a href="#services" class="hero-cta">
+      <svg viewBox="0 0 280 64" fill="none">
+        <path d="M20 8h220c8 0 16 4 20 10l12 18-12 18c-4 6-12 10-20 10H20c-8 0-14-6-14-14V22c0-8 6-14 14-14z" fill="#8B5E3C"/>
+        <path d="M18 6h220c8 0 16 4 20 10l12 18-12 18c-4 6-12 10-20 10H18c-8 0-14-6-14-14V20c0-8 6-14 14-14z" fill="#A0723C"/>
+        <path d="M16 4h220c8 0 16 4 20 10l12 18-12 18c-4 6-12 10-20 10H16C8 60 2 54 2 46V18C2 10 8 4 16 4z" fill="#6B4226"/>
+      </svg>
+      <span class="hero-cta-text">EXPLORE OUR SERVICES →</span>
+    </a>
+  </div>
+  <div class="hero-photo" data-alt="Three happy dogs at Pawsome Co. — premium pet care service">
+    🐕 Dog Photo
+  </div>
+</section>
+
+<!-- ═══ 02 MARQUEE ═══ -->
+<section class="marquee-section" aria-hidden="true">
+  <div class="marquee-row">
+    <div class="marquee-track">
+      <span class="marquee-item">🐾 2,000+ Happy Pets</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">★★★★★ 5-Star Rated</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">✓ Vet-Approved</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🦮 Dog Walking</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">✂ Grooming</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🏠 Pet Sitting</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">💊 Wellness</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">📦 Fast Delivery</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🌿 Natural Ingredients</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">🐾 2,000+ Happy Pets</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">★★★★★ 5-Star Rated</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">✓ Vet-Approved</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🦮 Dog Walking</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">✂ Grooming</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🏠 Pet Sitting</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">💊 Wellness</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">📦 Fast Delivery</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🌿 Natural Ingredients</span>
+    </div>
+  </div>
+  <div class="marquee-row reverse">
+    <div class="marquee-track">
+      <span class="marquee-item">💛 Family-Owned</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🐱 Cat & Dog Care</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🐾 Insured Professionals</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🎓 Certified Trainers</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">📍 GPS Tracked Walks</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🍖 Natural Pet Food</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <!-- duplicate -->
+      <span class="marquee-item">💛 Family-Owned</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🐱 Cat & Dog Care</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🐾 Insured Professionals</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🎓 Certified Trainers</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">📍 GPS Tracked Walks</span>
+      <span class="marquee-paw"><svg viewBox="0 0 48 48" fill="#E8650A"><ellipse cx="24" cy="32" rx="10" ry="8"/><ellipse cx="14" cy="18" rx="5" ry="6"/><ellipse cx="34" cy="18" rx="5" ry="6"/><ellipse cx="8" cy="28" rx="4" ry="5"/><ellipse cx="40" cy="28" rx="4" ry="5"/></svg></span>
+      <span class="marquee-item">🍖 Natural Pet Food</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 SERVICES ═══ -->
+<section class="services" id="services">
+  <div class="section-label">WHAT WE DO</div>
+  <h2 class="services-title">OUR SERVICES</h2>
+  <p class="services-sub">Everything your furry friend needs, all in one place.</p>
+  <div class="services-grid">
+    <div class="svc-card"><div class="svc-icon">🦮</div><h3>Dog Walking</h3><p>Daily 30–60 min walks with GPS-tracked, insured walkers. Perfect for busy pet parents.</p><div class="svc-price">From ₹499 / walk →</div></div>
+    <div class="svc-card"><div class="svc-icon">✂️</div><h3>Grooming</h3><p>Full-service grooming: bath, trim, nail clip &amp; blow-dry. Breed-specific styling available.</p><div class="svc-price">From ₹899 / session →</div></div>
+    <div class="svc-card"><div class="svc-icon">🏠</div><h3>Pet Sitting</h3><p>Trusted in-home sitters. Your pet stays comfortable in their own space while you travel.</p><div class="svc-price">From ₹799 / night →</div></div>
+    <div class="svc-card"><div class="svc-icon">💊</div><h3>Vet Wellness</h3><p>Monthly health check-ins, vaccination reminders, and vet-backed dietary plans.</p><div class="svc-price">₹1,299 / month →</div></div>
+    <div class="svc-card"><div class="svc-icon">🍖</div><h3>Natural Pet Food</h3><p>100% natural, vet-approved dry &amp; wet food. Subscription delivery every 2 weeks.</p><div class="svc-price">From ₹649 / box →</div></div>
+    <div class="svc-card"><div class="svc-icon">🎓</div><h3>Dog Training</h3><p>Certified trainers for puppies &amp; adult dogs. Obedience, socialisation &amp; trick classes.</p><div class="svc-price">From ₹1,499 / course →</div></div>
+  </div>
+</section>
+
+<!-- ═══ 04 ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="about-label">OUR STORY</div>
+      <h2 class="about-statement">YOUR PETS ARE FAMILY. WE TREAT THEM THAT WAY.</h2>
+      <p class="about-body">At Pawsome Co., we believe every dog, cat, and critter deserves unconditional care — not just when it's convenient, but every single day. Founded by pet lovers, backed by vets, and trusted by thousands of families across India, we offer a complete ecosystem of pet wellness, grooming, walking, nutrition, and training services.</p>
+      <p class="about-body">Our certified pet care professionals undergo rigorous background checks and are trained in first aid, animal behaviour, and breed-specific handling — so your pet is always in safe, loving hands.</p>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num" data-target="2000" data-suffix="+">0</div><div class="stat-label">Pets Cared For</div></div>
+        <div class="stat-item"><div class="stat-num" data-target="98" data-suffix="%">0</div><div class="stat-label">Satisfaction</div></div>
+        <div class="stat-item"><div class="stat-num" data-target="4.9" data-suffix="★" data-decimal="true">0</div><div class="stat-label">Avg Rating</div></div>
+        <div class="stat-item"><div class="stat-num" data-target="5" data-suffix=" Years">0</div><div class="stat-label">In Business</div></div>
+      </div>
+    </div>
+    <div class="about-mascot">
+      <!-- Sitting dog mascot SVG line art -->
+      <svg viewBox="0 0 260 340" fill="none" stroke="#2B1D0F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mascot-svg">
+        <!-- Head -->
+        <ellipse cx="130" cy="80" rx="50" ry="45"/>
+        <!-- Ears -->
+        <path d="M85 55 Q70 20 90 40"/>
+        <path d="M175 55 Q190 20 170 40"/>
+        <!-- Left ear droop -->
+        <path d="M80 50 Q60 30 75 60"/>
+        <!-- Right ear droop -->
+        <path d="M180 50 Q200 30 185 60"/>
+        <!-- Eyes -->
+        <circle cx="110" cy="75" r="6" fill="#2B1D0F" stroke="none"/>
+        <circle cx="150" cy="75" r="6" fill="#2B1D0F" stroke="none"/>
+        <!-- Eye shine -->
+        <circle cx="112" cy="73" r="2" fill="#fff" stroke="none"/>
+        <circle cx="152" cy="73" r="2" fill="#fff" stroke="none"/>
+        <!-- Nose -->
+        <ellipse cx="130" cy="95" rx="8" ry="5" fill="#2B1D0F" stroke="none"/>
+        <!-- Mouth -->
+        <path d="M122 100 Q130 112 138 100"/>
+        <!-- Tongue -->
+        <path d="M128 105 Q130 118 132 105" fill="#E8650A" stroke="#E8650A" stroke-width="1"/>
+        <!-- Body -->
+        <path d="M95 120 Q80 180 85 250 Q90 280 110 290"/>
+        <path d="M165 120 Q180 180 175 250 Q170 280 150 290"/>
+        <!-- Front legs -->
+        <path d="M100 220 Q95 270 100 310"/>
+        <path d="M160 220 Q165 270 160 310"/>
+        <!-- Paws -->
+        <ellipse cx="100" cy="315" rx="12" ry="6"/>
+        <ellipse cx="160" cy="315" rx="12" ry="6"/>
+        <!-- Belly line -->
+        <path d="M100 240 Q130 260 160 240"/>
+        <!-- Tail -->
+        <path d="M170 200 Q200 170 210 140 Q215 130 205 135"/>
+        <!-- Collar -->
+        <path d="M95 120 Q130 135 165 120" stroke="#E8650A" stroke-width="3"/>
+        <!-- Tag -->
+        <circle cx="130" cy="132" r="6" fill="#E8650A" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 HOW IT WORKS ═══ -->
+<section class="how-it-works" id="how-it-works">
+  <h2 class="hiw-title">HOW IT WORKS?</h2>
+  <div class="hiw-cards">
+    <div class="hiw-card" data-card="1" style="z-index:30">
+      <div class="hiw-card-num">01</div>
+      <h3>FILL OUT YOUR PET'S PROFILE</h3>
+      <p>Tell us your pet's name, breed, age, and any special needs. Upload a photo (because obviously). Takes under 2 minutes and helps us match you with the perfect carer.</p>
+      <div class="hiw-illus">📝 Pet Profile Form Illustration</div>
+    </div>
+    <div class="hiw-card" data-card="2" style="z-index:20">
+      <div class="hiw-card-num">02</div>
+      <h3>WE MATCH YOU WITH A PRO</h3>
+      <p>Based on your location, schedule, and pet's personality, we surface the top-rated care professionals near you. Read reviews, check certifications, and pick your favourite.</p>
+      <div class="hiw-illus">📱 Matching Screen Illustration</div>
+    </div>
+    <div class="hiw-card" data-card="3" style="z-index:10">
+      <div class="hiw-card-num">03</div>
+      <h3>RELAX. WE'VE GOT THEM.</h3>
+      <p>Book a one-off session or a recurring plan. Get real-time GPS updates during walks, mid-session photo reports, and a full care summary after every visit.</p>
+      <div class="hiw-illus">🐕 Happy Dog Walking Illustration</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 PRICING ═══ -->
+<section class="pricing" id="pricing">
+  <div class="pricing-icon">
+    <svg viewBox="0 0 60 30" fill="#2B1D0F" class="bone-icon"><rect x="12" y="8" width="36" height="14" rx="4"/><circle cx="12" cy="8" r="6"/><circle cx="12" cy="22" r="6"/><circle cx="48" cy="8" r="6"/><circle cx="48" cy="22" r="6"/></svg>
+  </div>
+  <h2 class="pricing-title">COST OF CARE</h2>
+  <p class="pricing-sub">No hidden fees. No surprises. Just great care at transparent prices. Cancel anytime.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-plan-name">Drop-In Session</div>
+      <div class="price-amount">₹499</div>
+      <div class="price-period">per visit · 30 mins</div>
+      <ul class="price-features">
+        <li>Single walk or sit visit</li>
+        <li>GPS-tracked walk</li>
+        <li>Post-visit report</li>
+        <li>Insured professionals</li>
+      </ul>
+      <button class="price-btn outline">TRY IT</button>
+    </div>
+    <div class="price-card featured">
+      <div class="popular-badge">Most Popular</div>
+      <div class="price-plan-name">Weekly Plan</div>
+      <div class="price-amount">₹3,499</div>
+      <div class="price-period">per month · 3× / week</div>
+      <ul class="price-features">
+        <li>12 sessions/month</li>
+        <li>Dedicated carer</li>
+        <li>Live photo updates</li>
+        <li>Priority booking</li>
+      </ul>
+      <button class="price-btn primary">TRY IT</button>
+    </div>
+    <div class="price-card">
+      <div class="price-plan-name">Daily Plan</div>
+      <div class="price-amount">₹5,999</div>
+      <div class="price-period">per month · daily walks</div>
+      <ul class="price-features">
+        <li>26 sessions/month</li>
+        <li>Personal trainer access</li>
+        <li>Grooming included</li>
+        <li>24/7 vet helpline</li>
+      </ul>
+      <button class="price-btn outline">TRY IT</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 TESTIMONIALS ═══ -->
+<section class="testimonials" id="reviews">
+  <div class="test-label">TESTIMONIALS</div>
+  <div class="test-timeline" id="testTimeline">
+    <div class="test-dot active" data-index="0"><div class="test-dot-circle"></div><div class="test-dot-name">Meera</div></div>
+    <div class="test-dot" data-index="1"><div class="test-dot-circle"></div><div class="test-dot-name">Rohit</div></div>
+    <div class="test-dot" data-index="2"><div class="test-dot-circle"></div><div class="test-dot-name">Sunita</div></div>
+    <div class="test-dot" data-index="3"><div class="test-dot-circle"></div><div class="test-dot-name">Arnav</div></div>
+    <div class="test-dot" data-index="4"><div class="test-dot-circle"></div><div class="test-dot-name">Priya</div></div>
+  </div>
+  <div class="test-quote" id="testQuote">"I RECENTLY USED PAWSOME CO. FOR MY GOLDEN RETRIEVER AND HONESTLY COULDN'T BE HAPPIER. WHISKEY CAME HOME EXHAUSTED AND CONTENT — BEST MONEY I'VE SPENT."</div>
+  <div class="test-meta" id="testMeta">— Meera K. · Mumbai · ★★★★★</div>
+  <div class="test-arrows">
+    <button class="test-arrow" id="testPrev">←</button>
+    <button class="test-arrow" id="testNext">→</button>
+  </div>
+</section>
+
+<!-- ═══ 08 INSTAGRAM ═══ -->
+<section class="instagram" id="instagram">
+  <div class="ig-labels">
+    <div class="ig-label-left">SHARE THE LOVE</div>
+    <div class="ig-label-right">OF YOUR DOG</div>
+  </div>
+  <div class="ig-found">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+    FOUND US HERE
+  </div>
+  <!-- Brushstroke dog silhouette bg -->
+  <div class="ig-silhouette">
+    <svg viewBox="0 0 400 500" width="500" fill="#2B1D0F">
+      <path d="M200 50 Q160 30 140 60 Q120 40 100 70 Q80 60 90 100 Q60 120 80 160 Q50 200 80 240 Q60 280 90 310 Q80 340 100 360 Q90 380 120 390 Q110 410 140 420 Q130 450 180 460 Q200 470 220 460 Q270 450 260 420 Q290 410 280 390 Q310 380 300 360 Q320 340 310 310 Q340 280 320 240 Q350 200 320 160 Q340 120 310 100 Q320 60 300 70 Q280 40 260 60 Q240 30 200 50Z" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="ig-gallery">
+    <div class="ig-photo" style="width:280px;height:280px;left:0;top:0;transform:rotate(-4deg);background:linear-gradient(135deg,#D4956B,#C47B5B)" data-alt="Dog resting on a couch">🐕 Dog on Couch</div>
+    <div class="ig-photo" style="width:200px;height:200px;left:300px;top:20px;transform:rotate(3deg);background:linear-gradient(135deg,#8CB369,#6A9B4E)" data-alt="Person feeding treats to Labrador">🦮 Feeding Treats</div>
+    <div class="ig-photo" style="width:280px;height:280px;left:520px;top:0;transform:rotate(-2deg);background:linear-gradient(135deg,#E8A87C,#D4956B)" data-alt="Golden Retriever looking up">🐕 Golden Retriever</div>
+    <div class="ig-photo" style="width:200px;height:200px;left:60px;top:300px;transform:rotate(5deg);background:linear-gradient(135deg,#85C7F2,#5BA8D9)" data-alt="Corgi running in park">🐕 Corgi Running</div>
+    <div class="ig-photo" style="width:150px;height:150px;left:280px;top:260px;transform:rotate(-3deg);background:linear-gradient(135deg,#F5D0DC,#E8B0C0)" data-alt="Cat being groomed">🐱 Cat Grooming</div>
+    <div class="ig-photo" style="width:200px;height:200px;left:450px;top:310px;transform:rotate(4deg);background:linear-gradient(135deg,#B4D9F2,#8CC5E8)" data-alt="Dog mid-bath with soap bubbles">🐕 Bath Time</div>
+    <div class="ig-photo" style="width:150px;height:150px;left:670px;top:300px;transform:rotate(-5deg);background:linear-gradient(135deg,#FFD4A3,#E8B882)" data-alt="Owner hugging dog at sunset">🐕 Sunset Hug</div>
+    <div class="ig-photo" style="width:200px;height:200px;left:170px;top:180px;transform:rotate(2deg);background:linear-gradient(135deg,#C9B8A8,#A89888)" data-alt="Puppy sleeping in bed">🐶 Sleeping Puppy</div>
+  </div>
+  <div class="ig-handle">@PAWSOMECO</div>
+  <p class="ig-ugc">Tag us in your photos for a chance to be featured!</p>
+</section>
+
+<!-- ═══ 09 CONTACT + FAQ ═══ -->
+<section class="contact-faq" id="contact">
+  <!-- Tennis balls -->
+  <svg class="tennis-ball" style="top:10%;left:5%;width:40px" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#2B1D0F" stroke-width="2"/><path d="M8 12 Q20 20 8 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/><path d="M32 12 Q20 20 32 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/></svg>
+  <svg class="tennis-ball" style="top:20%;right:10%;width:30px;animation-duration:12s;animation-delay:-3s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#2B1D0F" stroke-width="2"/><path d="M8 12 Q20 20 8 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/><path d="M32 12 Q20 20 32 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/></svg>
+  <svg class="tennis-ball" style="top:50%;left:8%;width:35px;animation-duration:14s;animation-delay:-5s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#2B1D0F" stroke-width="2"/><path d="M8 12 Q20 20 8 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/><path d="M32 12 Q20 20 32 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/></svg>
+  <svg class="tennis-ball" style="bottom:30%;right:5%;width:28px;animation-duration:9s;animation-delay:-7s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#2B1D0F" stroke-width="2"/><path d="M8 12 Q20 20 8 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/><path d="M32 12 Q20 20 32 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/></svg>
+  <svg class="tennis-ball" style="bottom:15%;left:20%;width:32px;animation-duration:11s;animation-delay:-2s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#2B1D0F" stroke-width="2"/><path d="M8 12 Q20 20 8 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/><path d="M32 12 Q20 20 32 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/></svg>
+  <svg class="tennis-ball" style="top:60%;right:18%;width:36px;animation-duration:13s;animation-delay:-9s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#2B1D0F" stroke-width="2"/><path d="M8 12 Q20 20 8 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/><path d="M32 12 Q20 20 32 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/></svg>
+  <svg class="tennis-ball" style="top:35%;left:45%;width:24px;animation-duration:8s;animation-delay:-4s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#2B1D0F" stroke-width="2"/><path d="M8 12 Q20 20 8 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/><path d="M32 12 Q20 20 32 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/></svg>
+  <svg class="tennis-ball" style="bottom:45%;right:35%;width:26px;animation-duration:10s;animation-delay:-6s" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#2B1D0F" stroke-width="2"/><path d="M8 12 Q20 20 8 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/><path d="M32 12 Q20 20 32 28" fill="none" stroke="#2B1D0F" stroke-width="1.5"/></svg>
+
+  <h2 class="contact-title">HAVE<br>QUESTIONS?</h2>
+  <p class="contact-info">Contact us at hello@pawsomeco.com · <a href="tel:+919876543210">+91 98765 43210</a></p>
+
+  <div class="faq-container">
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Are your pet care professionals certified and insured?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>Yes. All Pawsome Co. professionals hold pet first aid certifications, undergo background checks, and are covered by full liability insurance.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How does the GPS tracking work during dog walks?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>Our walkers use the Pawsome app which shares a live GPS link with you. You can track your pet's walk in real-time and receive a route summary after each session.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Can I request the same carer every time?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>Absolutely! Once you find a carer you love, you can mark them as your favourite and they'll be prioritised for all future bookings.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What if my pet has special medical or dietary needs?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>During onboarding you can flag any medical conditions, allergies, or dietary requirements. Your carer will be briefed before every session.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Is your pet food suitable for puppies and senior dogs?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>Yes. We offer age-specific formulas — puppy, adult, and senior — all vet-approved with zero artificial fillers.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How do I cancel or change my subscription plan?</span><span class="faq-icon">+</span></div><div class="faq-a"><p>You can cancel or switch plans anytime from your dashboard. No cancellation fees, no lock-in contracts.</p></div></div>
+  </div>
+
+  <div class="book-now-wrap">
+    <button class="book-now">BOOK NOW →</button>
+  </div>
+</section>
+
+<!-- ═══ 10 FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">PAWSOME CO.</div>
+      <div class="footer-tagline">Premium pet care, grooming, walking &amp; nutrition — trusted by 2,000+ families across India.</div>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.7A4.5 4.5 0 0116 4V2h-3v14a3 3 0 11-2-2.8V10a6 6 0 105 5.9V9.6a7.5 7.5 0 003.3.8V7a4.5 4.5 0 01-1-1.3z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 6.5a3 3 0 00-2.1-2.1C19.1 4 12 4 12 4s-7.1 0-8.9.4A3 3 0 001 6.5 31 31 0 00.5 12a31 31 0 00.5 5.5 3 3 0 002.1 2.1c1.8.4 8.9.4 8.9.4s7.1 0 8.9-.4a3 3 0 002.1-2.1c.3-1.7.5-3.6.5-5.5a31 31 0 00-.5-5.5zM9.5 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <a href="#" class="footer-link">Dog Walking</a>
+      <a href="#" class="footer-link">Pet Grooming</a>
+      <a href="#" class="footer-link">Pet Sitting</a>
+      <a href="#" class="footer-link">Vet Wellness</a>
+      <a href="#" class="footer-link">Pet Food</a>
+      <a href="#" class="footer-link">Dog Training</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <a href="#" class="footer-link">About Us</a>
+      <a href="#" class="footer-link">Our Team</a>
+      <a href="#" class="footer-link">Blog</a>
+      <a href="#" class="footer-link">Careers</a>
+      <a href="#" class="footer-link">Press</a>
+      <a href="#" class="footer-link">Contact</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <a href="mailto:hello@pawsomeco.com" class="footer-link">hello@pawsomeco.com</a>
+      <a href="tel:+919876543210" class="footer-link">+91 98765 43210</a>
+      <div class="footer-col-title" style="margin-top:20px">Legal</div>
+      <a href="#" class="footer-link">Privacy Policy</a>
+      <a href="#" class="footer-link">Terms of Service</a>
+      <a href="#" class="footer-link">Refund Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Pawsome Co. · Made with ♥ for pets</div>
+</footer>
+
+<!-- CDN Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+/* ═══ LENIS SMOOTH SCROLL ═══ */
+const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => lenis.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);
+
+/* ═══ CUSTOM CURSOR ═══ */
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  dot.style.left = mouseX + 'px'; dot.style.top = mouseY + 'px';
+});
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
+  ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+/* ═══ NAVBAR SCROLL ═══ */
+let lastScroll = 0;
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  if (st > 80) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled');
+  if (st > lastScroll && st > 200) navbar.classList.add('hidden'); else navbar.classList.remove('hidden');
+  lastScroll = st;
+});
+
+/* ═══ MOBILE MENU ═══ */
+function toggleMobile() {
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  ham.classList.toggle('active');
+  menu.classList.toggle('active');
+  document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+}
+
+/* ═══ HERO ANIMATIONS ═══ */
+gsap.registerPlugin(ScrollTrigger);
+const heroTl = gsap.timeline({ delay: 0.2 });
+heroTl.to('.hero h1 .word', { opacity: 1, x: 0, duration: 0.6, stagger: 0.05, ease: 'power3.out' })
+  .to('.hero-sub', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.3')
+  .to('.hero-trust', { opacity: 1, duration: 0.4 }, '-=0.2')
+  .to('.hero-cta-wrap', { opacity: 1, scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.5)' }, '-=0.1')
+  .to('.hero-photo', { clipPath: 'inset(0% 0 0 0)', duration: 0.8, ease: 'power3.out' }, '-=0.3');
+
+/* ═══ SERVICES ANIMATIONS ═══ */
+gsap.to('.services-title', {
+  scale: 1, duration: 1,
+  scrollTrigger: { trigger: '.services', start: 'top 80%', end: 'top 20%', scrub: 1 }
+});
+gsap.to('.svc-card', {
+  opacity: 1, y: 0, duration: 0.6, stagger: 0.12,
+  scrollTrigger: { trigger: '.services-grid', start: 'top 85%' }
+});
+
+/* ═══ MASCOT SVG DRAW-IN ═══ */
+const mascotPaths = document.querySelectorAll('.mascot-svg path, .mascot-svg ellipse, .mascot-svg circle');
+mascotPaths.forEach(el => {
+  if (el.tagName === 'path') {
+    const len = el.getTotalLength ? el.getTotalLength() : 200;
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = len;
+  }
+});
+ScrollTrigger.create({
+  trigger: '.about-mascot',
+  start: 'top 80%',
+  onEnter: () => {
+    mascotPaths.forEach((el, i) => {
+      if (el.tagName === 'path') {
+        el.style.transition = `stroke-dashoffset 1.5s ease-in-out ${i * 0.06}s`;
+        el.style.strokeDashoffset = '0';
+      }
+    });
+  },
+  once: true
+});
+
+/* ═══ STAT COUNTERS ═══ */
+let statsAnimated = false;
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !statsAnimated) {
+      statsAnimated = true;
+      document.querySelectorAll('.stat-num').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const isDecimal = el.dataset.decimal === 'true';
+        const duration = 1500;
+        const start = performance.now();
+        function update(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = isDecimal ? (eased * target).toFixed(1) : Math.floor(eased * target);
+          el.textContent = (isDecimal ? current : current.toLocaleString()) + suffix;
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      });
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stats-row').forEach(el => statsObserver.observe(el));
+
+/* ═══ HOW IT WORKS - STICKY CARDS ═══ */
+document.querySelectorAll('.hiw-card').forEach((card, i) => {
+  if (i < 2) {
+    ScrollTrigger.create({
+      trigger: card,
+      start: 'top 90px',
+      endTrigger: '.hiw-cards',
+      end: 'bottom bottom',
+      pin: false,
+      onUpdate: (self) => {
+        if (self.progress > 0.3) {
+          card.style.transform = `scale(${0.94 + (1 - self.progress) * 0.06})`;
+          card.style.opacity = 0.6 + (1 - self.progress) * 0.4;
+        }
+      }
+    });
+  }
+});
+
+/* ═══ PRICING ═══ */
+gsap.to('.bone-icon', {
+  rotation: 360, duration: 1.5, ease: 'power2.out',
+  scrollTrigger: { trigger: '.pricing', start: 'top 80%' }
+});
+
+/* ═══ TESTIMONIALS ═══ */
+const reviews = [
+  { q: '"I RECENTLY USED PAWSOME CO. FOR MY GOLDEN RETRIEVER AND HONESTLY COULDN\'T BE HAPPIER. WHISKEY CAME HOME EXHAUSTED AND CONTENT — BEST MONEY I\'VE SPENT."', m: '— Meera K. · Mumbai · ★★★★★' },
+  { q: '"THE GROOMING TEAM IS INCREDIBLE. MY ANXIOUS BEAGLE USUALLY HATES BATH TIME, BUT HE CAME BACK SMELLING AMAZING AND COMPLETELY RELAXED. THESE PEOPLE ACTUALLY LOVE ANIMALS."', m: '— Rohit S. · Delhi · ★★★★★' },
+  { q: '"MONTHLY WELLNESS CHECK-UP CAUGHT AN EARLY EAR INFECTION IN MY CAT. THE VET HELPLINE IS WORTH EVERY RUPEE. I FEEL LIKE PAWSOME CO. GENUINELY CARES ABOUT LUNA\'S HEALTH."', m: '— Sunita P. · Bangalore · ★★★★★' },
+  { q: '"GPS TRACKING DURING WALKS GAVE ME COMPLETE PEACE OF MIND. I COULD SEE EXACTLY WHERE BRUNO WAS FROM MY OFFICE. THE WALKER SENT PHOTOS TOO — THAT DETAIL WINS LOYALTY."', m: '— Arnav M. · Pune · ★★★★★' },
+  { q: '"I WAS SCEPTICAL OF SUBSCRIPTION PET FOOD BUT THE NATURAL RANGE CONVERTED ME COMPLETELY. ZERO ARTIFICIAL FILLERS, MY LABRADOR\'S COAT HAS TRANSFORMED IN JUST 6 WEEKS."', m: '— Priya D. · Chennai · ★★★★★' }
+];
+let currentReview = 0;
+const quoteEl = document.getElementById('testQuote');
+const metaEl = document.getElementById('testMeta');
+const dots = document.querySelectorAll('.test-dot');
+
+function showReview(idx) {
+  quoteEl.style.opacity = 0;
+  quoteEl.style.transform = 'translateY(10px)';
+  setTimeout(() => {
+    currentReview = idx;
+    quoteEl.textContent = reviews[idx].q;
+    metaEl.textContent = reviews[idx].m;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    quoteEl.style.opacity = 1;
+    quoteEl.style.transform = 'translateY(0)';
+  }, 300);
+}
+
+dots.forEach(d => d.addEventListener('click', () => showReview(parseInt(d.dataset.index))));
+document.getElementById('testPrev').addEventListener('click', () => showReview((currentReview - 1 + 5) % 5));
+document.getElementById('testNext').addEventListener('click', () => showReview((currentReview + 1) % 5));
+setInterval(() => showReview((currentReview + 1) % 5), 5000);
+
+/* ═══ INSTAGRAM GALLERY ═══ */
+gsap.to('.ig-photo', {
+  opacity: 1, duration: 0.6, stagger: 0.1, ease: 'elastic.out(1, 0.6)',
+  scrollTrigger: { trigger: '.ig-gallery', start: 'top 80%' }
+});
+
+/* ═══ CONTACT SECTION ═══ */
+gsap.from('.contact-title', {
+  scale: 0.6, opacity: 0, duration: 0.7, ease: 'power3.out',
+  scrollTrigger: { trigger: '.contact-faq', start: 'top 70%' }
+});
+
+/* ═══ FAQ ACCORDION ═══ */
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
